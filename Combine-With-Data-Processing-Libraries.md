@@ -5,16 +5,15 @@ There are several injection points where you can make the data your own:
 ## Option 1: Create own MapDataFactory
 If you have control over your map data classes, you can make them implement `Node`, `Way` and `Relation` or (if not) write a decorator/wrapper that implements those interfaces. Then, you simply implement a custom [MapDataFactory](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/map/MapDataFactory.java) and pass it to the MapDataDao / MapDataHistoryDao.
 
-	new MapDataDao(osm, myFactory);
+	new MapDataDao(osm, new MyMapDataFactory());
 
 ## Option 2: Wrap the MapDataHandler
-Copy the data in a wrapper around [MapDataHandler](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/map/handler/MapDataHandler.java). If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
+If you want to avoid adding wrappers for the data classes, you can instead copy the osmapi data in a wrapper around [MapDataHandler](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/map/handler/MapDataHandler.java) into your data. If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
 
-	// OsmosisMapDataHandlerWrapper implements MapDataHandler and creates
-	// Osmosis data from osmapi data 
-	new MapDataDao(osm).getMap(bounds, new OsmosisMapDataHandlerWrapper(sink));
+	// MyMapDataHandlerWrapper implements MapDataHandler and creates my data from osmapi data 
+	new MapDataDao(osm).getMap(bounds, new MyMapDataHandlerWrapper(sink));
 
-If you can live with the osmapi data structures only serving as simple data transfer objects that are created and discarded during parsing and writing, this will be the most straightforward thing to do. At least the mentioned libraries are modular enough to offer leaving XML parsing and writing functionality out, so that there is no function intersection.
+With this option, osmapi data structures only serve as simple data transfer objects that are created and discarded during parsing and writing.
 
 ## Option 3: Write own Dao using OsmConnection
 Osmosis can parse map data and also write map data _changes_ (few libraries can do that) itself, so in the case of Osmosis it can make sense to simply pass the InputStream/OutputStream to the library and leave the xml parsing and writing to itself. osmapi can still facilitate this a bit by letting the [OsmConnection](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/OsmConnection.java) manage the connection to the Osm Api
@@ -38,7 +37,7 @@ Osmosis can parse map data and also write map data _changes_ (few libraries can 
 
 ## Option 4: Don't use this library for map data
 
-Now, OsmConnection does not do _that_ much, mostly streamlining error handling and managing the URL connection.
+Now, OsmConnection alone does not do _that_ much, mostly streamlining error handling and managing the URL connection.
 
 So in case your data processing library offers everything that osmapi offers in that aspect, it is your choice whether to leave everything regarding map data to that library and only use the osmapi for other Api Calls.
 
