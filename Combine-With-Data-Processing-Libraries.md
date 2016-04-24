@@ -5,7 +5,8 @@ There are several injection points where you can make the data your own:
 ## Option 1: Wrap the MapDataHandler
 Copy the data in a wrapper. If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
 
-	// OsmosisMapDataHandlerWrapper implements MapDataHandler and creates Osmosis data from  osmapi data 
+	// OsmosisMapDataHandlerWrapper implements MapDataHandler and creates
+	// Osmosis data from  osmapi data 
 	new MapDataDao(osm).getMap(bounds, new OsmosisMapDataHandlerWrapper(sink));
 
 If you can live with the osmapi data structures only serving as simple data transfer objects that are created and discarded during parsing and writing, this will be the most straightforward thing to do.
