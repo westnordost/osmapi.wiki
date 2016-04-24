@@ -1,9 +1,8 @@
-# Combine with data processing libraries
 This library's core function is to facilitate communication with the Osm Api. For advanced data processing (i.e. converting between various data formats), there are some fully featured map data processing libraries like [Osmosis](https://github.com/openstreetmap/osmosis) or [osm4j](http://www.topobyte.de/projects/osm4j/) around. These libraries each use their own data structures, so how to best plug this library together with such a library?
 
 There are several injection points where you can make the data your own:
 
-## 1. Wrap the MapDataHandler
+## Option 1: Wrap the MapDataHandler
 Copy the data in a wrapper. If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
 
 	// OsmosisMapDataHandlerWrapper implements MapDataHandler and creates Osmosis data from  osmapi data 
@@ -11,7 +10,7 @@ Copy the data in a wrapper. If you intend to upload changes using osmapi functio
 
 If you can live with the osmapi data structures only serving as simple data transfer objects that are created and discarded during parsing and writing, this will be the most straightforward thing to do.
 
-## 2. Write own Dao using OsmConnection
+## Option 2: Write own Dao using OsmConnection
 Osmosis can parse map data and also write map data _changes_ (few libraries can do that) itself, so in the case of Osmosis it can make sense to simply pass the InputStream/OutputStream to the library and leave the rest up to itself. osmapi can still facilitate this a bit by letting the OsmConnection manage the connection to the Osm Api
 
 	// in OsmosisMapDataDao.java
@@ -31,7 +30,7 @@ Osmosis can parse map data and also write map data _changes_ (few libraries can 
 
 ...and something similar for the upload. Note that Osmosis does not read the diff response on uploading map data changes to the server.
 
-## 3. Don't use this library for map data
+## Option 3: Don't use this library for map data
 
 Now, [OsmConnection](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/OsmConnection.java) does not do _that_ much, mostly streamlining error handling and managing the URL connection.
 
