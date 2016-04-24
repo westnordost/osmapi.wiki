@@ -2,7 +2,12 @@ This library's core function is to facilitate communication with the Osm Api. Fo
 
 There are several injection points where you can make the data your own:
 
-## Option 1: Wrap the MapDataHandler
+## Option 1: Create own MapDataFactory
+If you have control over your map data classes, you can make them implement `Node`, `Way` and `Relation` or (if not) write a decorator/wrapper that implements those interfaces. Then, you simply implement a custom [MapDataFactory](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/map/MapDataFactory.java) and pass it to the MapDataDao / MapDataHistoryDao.
+
+	new MapDataDao(osm, myFactory);
+
+## Option 2: Wrap the MapDataHandler
 Copy the data in a wrapper around [MapDataHandler](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/map/handler/MapDataHandler.java). If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
 
 	// OsmosisMapDataHandlerWrapper implements MapDataHandler and creates
@@ -11,7 +16,7 @@ Copy the data in a wrapper around [MapDataHandler](https://github.com/westnordos
 
 If you can live with the osmapi data structures only serving as simple data transfer objects that are created and discarded during parsing and writing, this will be the most straightforward thing to do. At least the mentioned libraries are modular enough to offer leaving XML parsing and writing functionality out, so that there is no function intersection.
 
-## Option 2: Write own Dao using OsmConnection
+## Option 3: Write own Dao using OsmConnection
 Osmosis can parse map data and also write map data _changes_ (few libraries can do that) itself, so in the case of Osmosis it can make sense to simply pass the InputStream/OutputStream to the library and leave the xml parsing and writing to itself. osmapi can still facilitate this a bit by letting the [OsmConnection](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/OsmConnection.java) manage the connection to the Osm Api
 
 	// in OsmosisMapDataDao.java
@@ -31,7 +36,7 @@ Osmosis can parse map data and also write map data _changes_ (few libraries can 
 
 ...and something similar for the upload. Note that Osmosis does not read the diff response on uploading map data changes to the server.
 
-## Option 3: Don't use this library for map data
+## Option 4: Don't use this library for map data
 
 Now, OsmConnection does not do _that_ much, mostly streamlining error handling and managing the URL connection.
 
