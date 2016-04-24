@@ -1,1 +1,2 @@
-Welcome to the osmapi wiki!
+Do you want to use a map data processing library like Osmosis or osm4j together with osmapi? Then, read how to 
+[combine osmapi with data processing libraries](https://github.com/westnordost/osmapi/wiki/Combine-With-Data-Processing-Libraries).
