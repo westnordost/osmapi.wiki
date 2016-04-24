@@ -3,16 +3,16 @@ This library's core function is to facilitate communication with the Osm Api. Fo
 There are several injection points where you can make the data your own:
 
 ## Option 1: Wrap the MapDataHandler
-Copy the data in a wrapper. If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
+Copy the data in a wrapper around [MapDataHandler](https://github.com/westnordost/osmapi/blob/master/src/main/java/de/westnordost/osmapi/map/handler/MapDataHandler.java). If you intend to upload changes using osmapi functionality, you need to convert the data back on upload of course. I.e.
 
 	// OsmosisMapDataHandlerWrapper implements MapDataHandler and creates
-	// Osmosis data from  osmapi data 
+	// Osmosis data from osmapi data 
 	new MapDataDao(osm).getMap(bounds, new OsmosisMapDataHandlerWrapper(sink));
 
-If you can live with the osmapi data structures only serving as simple data transfer objects that are created and discarded during parsing and writing, this will be the most straightforward thing to do.
+If you can live with the osmapi data structures only serving as simple data transfer objects that are created and discarded during parsing and writing, this will be the most straightforward thing to do. At least the mentioned libraries are modular enough to offer leaving XML parsing and writing functionality out, so that there is no function intersection.
 
 ## Option 2: Write own Dao using OsmConnection
-Osmosis can parse map data and also write map data _changes_ (few libraries can do that) itself, so in the case of Osmosis it can make sense to simply pass the InputStream/OutputStream to the library and leave the rest up to itself. osmapi can still facilitate this a bit by letting the OsmConnection manage the connection to the Osm Api
+Osmosis can parse map data and also write map data _changes_ (few libraries can do that) itself, so in the case of Osmosis it can make sense to simply pass the InputStream/OutputStream to the library and leave the xml parsing and writing to itself. osmapi can still facilitate this a bit by letting the OsmConnection manage the connection to the Osm Api
 
 	// in OsmosisMapDataDao.java
 	public void getMap(BoundingBox bounds, Sink sink)
